@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphic Designer Sekolah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .canvas-container {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+        }
+        .tool-btn {
+            transition: all 0.2s;
+        }
+        .tool-btn:hover {
+            transform: scale(1.05);
+        }
+        .active-tool {
+            background: #3b82f6 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-full">
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🎨 Graphic Designer Sekolah</h1>
+            <p class="text-gray-600">Belajar Desain Ikon Aplikasi Sekolah</p>
+            <div class="mt-4">
+                <button onclick="checkPasswordApersepsi()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium transition-colors mr-4">
+                    🔒 Apersepsi
+                </button>
+                <button onclick="showLanding()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors mr-4">
+                    🚀 Mulai Workshop
+                </button>
+                <button onclick="openGalleryWalk()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                    🖼️ Gallery Walk
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div id="mainContent">
+            <!-- Apersepsi Page -->
+            <div id="apersepsiPage" class="hidden max-w-6xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-indigo-800 mb-4">💡 Apersepsi: Memahami Ikon</h2>
+                        <p class="text-gray-600 text-lg">Mari kita pelajari ikon-ikon yang sering kita lihat setiap hari!</p>
+                    </div>
+
+                    <!-- Icon Display Section -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-xl mb-8">
+                        <h3 class="text-2xl font-bold text-center text-indigo-800 mb-6">🔍 Ikon-Ikon yang Kita Kenal</h3>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow cursor-pointer" onclick="showIconDetail('play')">
+                                <div class="text-6xl mb-3">▶️</div>
+                                <h4 class="font-bold text-gray-800">Play</h4>
+                                <p class="text-sm text-gray-600">Putar/Mainkan</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow cursor-pointer" onclick="showIconDetail('search')">
+                                <div class="text-6xl mb-3">🔍</div>
+                                <h4 class="font-bold text-gray-800">Search</h4>
+                                <p class="text-sm text-gray-600">Cari</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow cursor-pointer" onclick="showIconDetail('settings')">
+                                <div class="text-6xl mb-3">⚙️</div>
+                                <h4 class="font-bold text-gray-800">Settings</h4>
+                                <p class="text-sm text-gray-600">Pengaturan</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow cursor-pointer" onclick="showIconDetail('home')">
+                                <div class="text-6xl mb-3">🏠</div>
+                                <h4 class="font-bold text-gray-800">Home</h4>
+                                <p class="text-sm text-gray-600">Beranda</p>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <p class="text-indigo-700 text-lg font-medium">👆 Klik ikon di atas untuk mempelajari lebih lanjut!</p>
+                        </div>
+                    </div>
+
+                    <!-- Icon Detail Modal -->
+                    <div id="iconModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                        <div class="bg-white rounded-xl p-8 max-w-2xl mx-4 max-h-96 overflow-y-auto">
+                            <div class="text-center mb-6">
+                                <div id="modalIcon" class="text-8xl mb-4"></div>
+                                <h3 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-2"></h3>
+                            </div>
+                            <div id="modalContent" class="text-gray-700 mb-6"></div>
+                            <div class="text-center">
+                                <button onclick="closeIconModal()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-2 rounded-lg">
+                                    Tutup
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discussion Questions -->
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-8">
+                        <h3 class="text-xl font-bold text-yellow-800 mb-4">🤔 Pertanyaan Diskusi:</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg">
+                                <p class="font-medium text-yellow-800 mb-2">1. Apa arti dari masing-masing ikon di atas?</p>
+                                <p class="text-sm text-yellow-700">Diskusikan dengan teman-teman kalian!</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <p class="font-medium text-yellow-800 mb-2">2. Kenapa ikon 'Settings' bentuknya roda gigi, bukan gambar obeng atau palu?</p>
+                                <p class="text-sm text-yellow-700">Pikirkan mengapa simbol roda gigi dipilih...</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <p class="font-medium text-yellow-800 mb-2">3. Kenapa ikon 'Search' bentuknya kaca pembesar, bukan gambar orang yang sedang mencari?</p>
+                                <p class="text-sm text-yellow-700">Apa yang membuat kaca pembesar lebih mudah dipahami?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Abstraction Concept -->
+                    <div class="bg-gradient-to-r from-purple-100 to-pink-100 p-8 rounded-xl mb-8">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold text-purple-800 mb-4">✨ Konsep ABSTRAKSI</h3>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-bold text-purple-800 mb-3">🎯 Apa itu Abstraksi?</h4>
+                                <p class="text-gray-700 mb-4">Abstraksi adalah mengambil <strong>satu ide inti</strong> dan mengabaikan detail yang tidak penting.</p>
+                                <div class="bg-purple-50 p-4 rounded-lg">
+                                    <p class="text-sm text-purple-700"><strong>Contoh:</strong> Ikon rumah 🏠 tidak menggambar jendela, pintu, atau atap genteng. Hanya bentuk dasar rumah!</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-bold text-purple-800 mb-3">💡 Mengapa Abstraksi Penting?</h4>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li>• <strong>Mudah dikenali</strong> dalam ukuran kecil</li>
+                                    <li>• <strong>Universal</strong> - dipahami semua orang</li>
+                                    <li>• <strong>Sederhana</strong> - tidak membingungkan</li>
+                                    <li>• <strong>Cepat dipahami</strong> dalam sekejap mata</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Exercise -->
+                    <div class="bg-green-50 p-6 rounded-xl mb-8">
+                        <h3 class="text-xl font-bold text-green-800 mb-4">🎮 Latihan Interaktif</h3>
+                        <p class="text-green-700 mb-4">Coba tebak apa yang dilakukan ikon-ikon berikut:</p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="bg-white p-4 rounded-lg text-center cursor-pointer hover:bg-green-100 transition-colors" onclick="showAnswer('download')">
+                                <div class="text-4xl mb-2">⬇️</div>
+                                <p class="text-sm font-medium">Klik untuk jawaban</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center cursor-pointer hover:bg-green-100 transition-colors" onclick="showAnswer('delete')">
+                                <div class="text-4xl mb-2">🗑️</div>
+                                <p class="text-sm font-medium">Klik untuk jawaban</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center cursor-pointer hover:bg-green-100 transition-colors" onclick="showAnswer('save')">
+                                <div class="text-4xl mb-2">💾</div>
+                                <p class="text-sm font-medium">Klik untuk jawaban</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center cursor-pointer hover:bg-green-100 transition-colors" onclick="showAnswer('share')">
+                                <div class="text-4xl mb-2">📤</div>
+                                <p class="text-sm font-medium">Klik untuk jawaban</p>
+                            </div>
+                        </div>
+                        
+                        <div id="answerDisplay" class="hidden bg-white p-4 rounded-lg border-2 border-green-300">
+                            <p id="answerText" class="text-green-800 font-medium"></p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="text-center">
+                        <button onclick="showLanding()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                            Lanjut ke Workshop →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Landing Page -->
+            <div id="landingPage" class="hidden max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Pilih Brief Kelompok Anda</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="brief-card bg-gradient-to-br from-green-100 to-green-200 p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all" onclick="selectBrief(1)">
+                            <div class="text-4xl mb-4 text-center">🧹</div>
+                            <h3 class="font-bold text-lg mb-3 text-green-800">Brief 1: Jadwal Piket Kelas</h3>
+                            <ul class="text-sm text-green-700 space-y-1">
+                                <li>• Melihat siapa yang piket hari ini</li>
+                                <li>• Ceklis tugas piket (menyapu, hapus papan tulis)</li>
+                                <li>• Jadwal piket mingguan</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="brief-card bg-gradient-to-br from-orange-100 to-orange-200 p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all" onclick="selectBrief(2)">
+                            <div class="text-4xl mb-4 text-center">🍎</div>
+                            <h3 class="font-bold text-lg mb-3 text-orange-800">Brief 2: Info Kantin Sehat</h3>
+                            <ul class="text-sm text-orange-700 space-y-1">
+                                <li>• Melihat menu hari ini</li>
+                                <li>• Info harga dan kalori</li>
+                                <li>• Fitur memesan makanan</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="brief-card bg-gradient-to-br from-blue-100 to-blue-200 p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all" onclick="selectBrief(3)">
+                            <div class="text-4xl mb-4 text-center">📚</div>
+                            <h3 class="font-bold text-lg mb-3 text-blue-800">Brief 3: Peminjaman Buku Perpus</h3>
+                            <ul class="text-sm text-blue-700 space-y-1">
+                                <li>• Mencari buku di katalog</li>
+                                <li>• Meminjam buku</li>
+                                <li>• Melihat tanggal kembali</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workshop Content -->
+            <div id="workshopContent" class="hidden">
+                <!-- Progress Bar -->
+                <div class="max-w-4xl mx-auto mb-8">
+                    <div class="bg-white rounded-lg p-4 shadow-md">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-gray-600">Progress Pembelajaran</span>
+                            <span class="text-sm text-gray-500" id="progressText">Tahap 1 dari 3</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="progressBar" class="bg-blue-500 h-2 rounded-full transition-all duration-500" style="width: 33%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brief Display -->
+                <div class="max-w-4xl mx-auto mb-6">
+                    <div id="briefDisplay" class="bg-white rounded-lg p-6 shadow-md">
+                        <!-- Brief content will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Stage Content -->
+                <div class="max-w-4xl mx-auto">
+                    <!-- Stage 1: Diskusi Inti -->
+                    <div id="stage1" class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4">1</div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800">Tahap 1: Diskusi Inti</h2>
+                                <p class="text-gray-600">Waktu: 15 menit</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-6 rounded-lg mb-6">
+                            <h3 class="font-bold text-lg mb-3 text-blue-800">💡 Pertanyaan Diskusi:</h3>
+                            <p class="text-blue-700 text-lg">"Apa satu kata atau ide PALING PENTING (inti) dari aplikasi kita?"</p>
+                            <div class="mt-4 text-sm text-blue-600">
+                                <p><strong>Contoh:</strong> "Jadwal Piket" → intinya "Bersih" atau "Sapu"</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hasil Diskusi Kelompok:</label>
+                            <textarea id="coreIdea" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="4" placeholder="Tuliskan kata atau ide inti yang telah didiskusikan kelompok..."></textarea>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button onclick="nextStage()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                Lanjut ke Tahap 2 →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Diskusi Detail -->
+                    <div id="stage2" class="hidden bg-white rounded-xl shadow-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="bg-orange-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4">2</div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800">Tahap 2: Diskusi Detail</h2>
+                                <p class="text-gray-600">Waktu: 10 menit</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-6 rounded-lg mb-6">
+                            <h3 class="font-bold text-lg mb-3 text-orange-800">🎯 Pertanyaan Diskusi:</h3>
+                            <p class="text-orange-700 text-lg">"Apa detail yang TIDAK RELEVAN untuk ikon kita?"</p>
+                            <div class="mt-4 text-sm text-orange-600">
+                                <p><strong>Contoh:</strong> "Tidak perlu gambar wajah siswa", "Tidak perlu gambar semua nama hari"</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Ide Inti (dari Tahap 1):</label>
+                                <div id="displayCoreIdea" class="p-4 bg-gray-50 rounded-lg border text-gray-700"></div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Detail yang TIDAK Relevan:</label>
+                                <textarea id="irrelevantDetails" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" rows="4" placeholder="Tuliskan detail yang tidak perlu dimasukkan dalam ikon..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button onclick="prevStage()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                ← Kembali
+                            </button>
+                            <button onclick="nextStage()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                Lanjut ke Tahap 3 →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3: Desain Ikon -->
+                    <div id="stage3" class="hidden bg-white rounded-xl shadow-lg p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="bg-purple-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold mr-4">3</div>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-800">Tahap 3: Desain Ikon</h2>
+                                <p class="text-gray-600">Waktu: 25 menit</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-50 p-6 rounded-lg mb-6">
+                            <h3 class="font-bold text-lg mb-3 text-purple-800">🎨 Tugas Desain:</h3>
+                            <p class="text-purple-700 mb-2">Buat 2-3 sketsa draf ikon menggunakan canvas di bawah ini.</p>
+                            <p class="text-sm text-purple-600"><strong>Kriteria:</strong> Sederhana, mudah dikenali, dan tidak rumit</p>
+                        </div>
+
+                        <!-- Summary Box -->
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-blue-800 mb-2">💡 Ide Inti:</h4>
+                                <div id="summaryCore" class="text-blue-700"></div>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-orange-800 mb-2">❌ Hindari Detail:</h4>
+                                <div id="summaryAvoid" class="text-orange-700"></div>
+                            </div>
+                        </div>
+
+                        <!-- Drawing Tools -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-4">🛠️ Alat Gambar:</h4>
+                            <div class="flex flex-wrap gap-3 mb-4">
+                                <button id="penTool" class="tool-btn active-tool px-4 py-2 rounded-lg border-2 border-gray-300 bg-blue-500 text-white font-medium" onclick="selectTool('pen')">
+                                    ✏️ Pensil
+                                </button>
+                                <button id="brushTool" class="tool-btn px-4 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 hover:bg-gray-200 font-medium" onclick="selectTool('brush')">
+                                    🖌️ Kuas
+                                </button>
+                                <button id="eraserTool" class="tool-btn px-4 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 hover:bg-gray-200 font-medium" onclick="selectTool('eraser')">
+                                    🧽 Penghapus
+                                </button>
+                                <button class="tool-btn px-4 py-2 rounded-lg border-2 border-gray-300 bg-gray-100 hover:bg-gray-200 font-medium" onclick="clearCanvas()">
+                                    🗑️ Hapus Semua
+                                </button>
+                            </div>
+
+                            <!-- Color Palette -->
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="font-medium text-gray-700">Warna:</span>
+                                <div class="flex gap-2">
+                                    <div class="w-8 h-8 bg-black rounded-full cursor-pointer border-2 border-gray-300 ring-2 ring-blue-500" onclick="selectColor('#000000')"></div>
+                                    <div class="w-8 h-8 bg-red-500 rounded-full cursor-pointer border-2 border-gray-300" onclick="selectColor('#ef4444')"></div>
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full cursor-pointer border-2 border-gray-300" onclick="selectColor('#3b82f6')"></div>
+                                    <div class="w-8 h-8 bg-green-500 rounded-full cursor-pointer border-2 border-gray-300" onclick="selectColor('#10b981')"></div>
+                                    <div class="w-8 h-8 bg-yellow-500 rounded-full cursor-pointer border-2 border-gray-300" onclick="selectColor('#f59e0b')"></div>
+                                    <div class="w-8 h-8 bg-purple-500 rounded-full cursor-pointer border-2 border-gray-300" onclick="selectColor('#8b5cf6')"></div>
+                                    <div class="w-8 h-8 bg-orange-500 rounded-full cursor-pointer border-2 border-gray-300" onclick="selectColor('#f97316')"></div>
+                                </div>
+                            </div>
+
+                            <!-- Brush Size -->
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="font-medium text-gray-700">Ukuran:</span>
+                                <input type="range" id="brushSize" min="1" max="20" value="3" class="w-32" onchange="updateBrushSize()">
+                                <span id="sizeDisplay" class="text-sm text-gray-600">3px</span>
+                            </div>
+                        </div>
+
+                        <!-- Canvas Area -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-4">🎨 Area Gambar:</h4>
+                            <div class="canvas-container">
+                                <canvas id="drawingCanvas" width="800" height="400" class="w-full max-w-full cursor-crosshair"></canvas>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">💡 Tips: Buat ikon sederhana yang mudah dikenali dalam ukuran kecil</p>
+                        </div>
+
+                        <!-- Save Design -->
+                        <div class="mb-6">
+                            <button onclick="saveDesign()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors mr-3">
+                                💾 Simpan Desain
+                            </button>
+                            <button onclick="newDesign()" class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                🆕 Desain Baru
+                            </button>
+                        </div>
+
+                        <!-- Saved Designs -->
+                        <div id="savedDesigns" class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-4">💾 Desain Tersimpan:</h4>
+                            <div id="designGallery" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <!-- Saved designs will appear here -->
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button onclick="prevStage()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                ← Kembali
+                            </button>
+                            <button onclick="finishWorkshop()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                                🎉 Selesai
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Page -->
+            <div id="completionPage" class="hidden max-w-4xl mx-auto text-center">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="text-6xl mb-6">🎉</div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Selamat! Workshop Selesai</h2>
+                    <p class="text-gray-600 mb-6">Kelompok Anda telah berhasil menyelesaikan proses desain ikon aplikasi!</p>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                        <h3 class="font-bold text-lg mb-4">📋 Ringkasan Hasil:</h3>
+                        <div id="finalSummary" class="text-left space-y-3">
+                            <!-- Summary will be inserted here -->
+                        </div>
+                    </div>
+
+                    <button onclick="startOver()" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                        🔄 Mulai Workshop Baru
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentStage = 1;
+        let selectedBrief = null;
+        let canvas, ctx;
+        let isDrawing = false;
+        let currentTool = 'pen';
+        let currentColor = '#000000';
+        let currentSize = 3;
+        let savedDesigns = [];
+
+        const briefs = {
+            1: {
+                title: "Jadwal Piket Kelas",
+                icon: "🧹",
+                color: "green",
+                description: "Aplikasi untuk mengelola jadwal piket kelas dengan fitur melihat siapa yang piket hari ini dan ceklis tugas piket seperti menyapu dan menghapus papan tulis."
+            },
+            2: {
+                title: "Info Kantin Sehat", 
+                icon: "🍎",
+                color: "orange",
+                description: "Aplikasi informasi kantin sehat dengan fitur melihat menu hari ini, harga, info kalori, dan fitur memesan makanan."
+            },
+            3: {
+                title: "Peminjaman Buku Perpus",
+                icon: "📚", 
+                color: "blue",
+                description: "Aplikasi perpustakaan dengan fitur mencari buku di katalog, meminjam buku, dan melihat tanggal pengembalian."
+            }
+        };
+
+        function selectBrief(briefNumber) {
+            selectedBrief = briefNumber;
+            const brief = briefs[briefNumber];
+            
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('workshopContent').classList.remove('hidden');
+            
+            // Display selected brief
+            document.getElementById('briefDisplay').innerHTML = `
+                <div class="flex items-center">
+                    <div class="text-4xl mr-4">${brief.icon}</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">${brief.title}</h3>
+                        <p class="text-gray-600">${brief.description}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextStage() {
+            if (currentStage === 1) {
+                const coreIdea = document.getElementById('coreIdea').value.trim();
+                if (!coreIdea) {
+                    alert('Mohon isi hasil diskusi terlebih dahulu!');
+                    return;
+                }
+                document.getElementById('displayCoreIdea').textContent = coreIdea;
+                document.getElementById('summaryCore').textContent = coreIdea;
+            } else if (currentStage === 2) {
+                const irrelevantDetails = document.getElementById('irrelevantDetails').value.trim();
+                if (!irrelevantDetails) {
+                    alert('Mohon isi detail yang tidak relevan terlebih dahulu!');
+                    return;
+                }
+                document.getElementById('summaryAvoid').textContent = irrelevantDetails;
+                initializeCanvas();
+            }
+
+            document.getElementById(`stage${currentStage}`).classList.add('hidden');
+            currentStage++;
+            document.getElementById(`stage${currentStage}`).classList.remove('hidden');
+            
+            updateProgress();
+        }
+
+        function prevStage() {
+            document.getElementById(`stage${currentStage}`).classList.add('hidden');
+            currentStage--;
+            document.getElementById(`stage${currentStage}`).classList.remove('hidden');
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = (currentStage / 3) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `Tahap ${currentStage} dari 3`;
+        }
+
+        function initializeCanvas() {
+            canvas = document.getElementById('drawingCanvas');
+            ctx = canvas.getContext('2d');
+            
+            // Set canvas background to white
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Set initial drawing properties
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            // Mouse events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', handleTouch);
+            canvas.addEventListener('touchmove', handleTouch);
+            canvas.addEventListener('touchend', stopDrawing);
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.lineWidth = currentSize;
+            
+            if (currentTool === 'eraser') {
+                ctx.globalCompositeOperation = 'destination-out';
+            } else {
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.strokeStyle = currentColor;
+            }
+            
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            ctx.beginPath();
+        }
+
+        function handleTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        }
+
+        function selectTool(tool) {
+            currentTool = tool;
+            
+            // Update button styles
+            document.querySelectorAll('.tool-btn').forEach(btn => {
+                btn.classList.remove('active-tool');
+                btn.classList.add('bg-gray-100');
+            });
+            
+            document.getElementById(tool + 'Tool').classList.add('active-tool');
+            document.getElementById(tool + 'Tool').classList.remove('bg-gray-100');
+        }
+
+        function selectColor(color) {
+            currentColor = color;
+            
+            // Update color selection visual
+            document.querySelectorAll('.w-8.h-8').forEach(colorDiv => {
+                colorDiv.classList.remove('ring-2', 'ring-blue-500');
+            });
+            
+            event.target.classList.add('ring-2', 'ring-blue-500');
+        }
+
+        function updateBrushSize() {
+            currentSize = document.getElementById('brushSize').value;
+            document.getElementById('sizeDisplay').textContent = currentSize + 'px';
+        }
+
+        function clearCanvas() {
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function saveDesign() {
+            const dataURL = canvas.toDataURL();
+            const designNumber = savedDesigns.length + 1;
+            
+            savedDesigns.push({
+                id: designNumber,
+                data: dataURL,
+                timestamp: new Date().toLocaleTimeString()
+            });
+            
+            updateDesignGallery();
+            alert(`Desain ${designNumber} berhasil disimpan!`);
+        }
+
+        function newDesign() {
+            clearCanvas();
+        }
+
+        function updateDesignGallery() {
+            const gallery = document.getElementById('designGallery');
+            gallery.innerHTML = '';
+            
+            savedDesigns.forEach(design => {
+                const designDiv = document.createElement('div');
+                designDiv.className = 'bg-gray-50 p-3 rounded-lg border';
+                designDiv.innerHTML = `
+                    <img src="${design.data}" alt="Desain ${design.id}" class="w-full h-24 object-contain bg-white rounded mb-2">
+                    <p class="text-xs text-gray-600 text-center">Desain ${design.id}</p>
+                    <p class="text-xs text-gray-500 text-center">${design.timestamp}</p>
+                `;
+                gallery.appendChild(designDiv);
+            });
+        }
+
+        function finishWorkshop() {
+            const coreIdea = document.getElementById('coreIdea').value;
+            const irrelevantDetails = document.getElementById('irrelevantDetails').value;
+            const brief = briefs[selectedBrief];
+            
+            document.getElementById('workshopContent').classList.add('hidden');
+            document.getElementById('completionPage').classList.remove('hidden');
+            
+            document.getElementById('finalSummary').innerHTML = `
+                <div class="flex items-center mb-3">
+                    <span class="font-medium text-gray-700 w-32">Brief Aplikasi:</span>
+                    <span class="text-gray-600">${brief.icon} ${brief.title}</span>
+                </div>
+                <div class="flex items-start mb-3">
+                    <span class="font-medium text-gray-700 w-32">Ide Inti:</span>
+                    <span class="text-gray-600">${coreIdea}</span>
+                </div>
+                <div class="flex items-start mb-3">
+                    <span class="font-medium text-gray-700 w-32">Detail Dihindari:</span>
+                    <span class="text-gray-600">${irrelevantDetails}</span>
+                </div>
+                <div class="flex items-center">
+                    <span class="font-medium text-gray-700 w-32">Desain Dibuat:</span>
+                    <span class="text-gray-600">${savedDesigns.length} desain ikon</span>
+                </div>
+            `;
+        }
+
+        function startOver() {
+            // Reset all variables
+            currentStage = 1;
+            selectedBrief = null;
+            savedDesigns = [];
+            
+            // Clear form inputs
+            document.getElementById('coreIdea').value = '';
+            document.getElementById('irrelevantDetails').value = '';
+            
+            // Show landing page
+            document.getElementById('completionPage').classList.add('hidden');
+            document.getElementById('workshopContent').classList.add('hidden');
+            document.getElementById('apersepsiPage').classList.add('hidden');
+            document.getElementById('landingPage').classList.remove('hidden');
+            
+            // Reset progress
+            updateProgress();
+        }
+
+        // Apersepsi functions
+        function checkPasswordApersepsi() {
+            // Create custom password modal instead of prompt
+            const modalHTML = `
+                <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-xl p-8 max-w-md mx-4">
+                        <div class="text-center mb-6">
+                            <div class="text-4xl mb-4">🔒</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Akses Apersepsi</h3>
+                            <p class="text-gray-600">Masukkan password untuk melanjutkan</p>
+                        </div>
+                        <div class="mb-6">
+                            <input type="password" id="passwordInput" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Masukkan password..." onkeypress="if(event.key==='Enter') checkPassword()">
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="closePasswordModal()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg">
+                                Batal
+                            </button>
+                            <button onclick="checkPassword()" class="flex-1 bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg">
+                                Masuk
+                            </button>
+                        </div>
+                        <div id="passwordError" class="hidden mt-4 p-3 bg-red-100 border border-red-300 rounded-lg">
+                            <p class="text-red-700 text-sm">Password salah! Silakan coba lagi.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            document.getElementById('passwordInput').focus();
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === 'letmein') {
+                closePasswordModal();
+                showApersepsi();
+            } else {
+                document.getElementById('passwordError').classList.remove('hidden');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+
+        function closePasswordModal() {
+            const modal = document.getElementById('passwordModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function showApersepsi() {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('workshopContent').classList.add('hidden');
+            document.getElementById('completionPage').classList.add('hidden');
+            document.getElementById('apersepsiPage').classList.remove('hidden');
+        }
+
+        function showLanding() {
+            document.getElementById('apersepsiPage').classList.add('hidden');
+            document.getElementById('workshopContent').classList.add('hidden');
+            document.getElementById('completionPage').classList.add('hidden');
+            document.getElementById('landingPage').classList.remove('hidden');
+        }
+
+        function showIconDetail(iconType) {
+            const iconDetails = {
+                play: {
+                    icon: '▶️',
+                    title: 'Ikon Play (Putar)',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p><strong>Mengapa bentuknya segitiga?</strong></p>
+                            <p>• Segitiga menunjukkan arah gerakan ke depan</p>
+                            <p>• Bentuk sederhana yang mudah dikenali</p>
+                            <p>• Sudah digunakan sejak era kaset dan CD</p>
+                            <p><strong>Abstraksi:</strong> Tidak menggambar orang yang sedang bermain atau alat musik, hanya fokus pada konsep "maju/mulai"</p>
+                        </div>
+                    `
+                },
+                search: {
+                    icon: '🔍',
+                    title: 'Ikon Search (Cari)',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p><strong>Mengapa bentuknya kaca pembesar?</strong></p>
+                            <p>• Kaca pembesar = alat untuk melihat lebih detail</p>
+                            <p>• Simbol universal untuk "mencari" atau "memeriksa"</p>
+                            <p>• Bentuk lingkaran + garis mudah digambar</p>
+                            <p><strong>Abstraksi:</strong> Tidak menggambar orang yang sedang mencari atau mata yang mengintip, fokus pada alat bantu pencarian</p>
+                        </div>
+                    `
+                },
+                settings: {
+                    icon: '⚙️',
+                    title: 'Ikon Settings (Pengaturan)',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p><strong>Mengapa bentuknya roda gigi?</strong></p>
+                            <p>• Roda gigi = bagian mesin yang mengatur kerja sistem</p>
+                            <p>• Melambangkan "mengatur" atau "menyesuaikan"</p>
+                            <p>• Bentuk bergerigi mudah dikenali</p>
+                            <p><strong>Abstraksi:</strong> Tidak menggambar obeng, palu, atau orang yang sedang memperbaiki. Fokus pada konsep "mengatur sistem"</p>
+                        </div>
+                    `
+                },
+                home: {
+                    icon: '🏠',
+                    title: 'Ikon Home (Beranda)',
+                    content: `
+                        <div class="text-left space-y-4">
+                            <p><strong>Mengapa bentuknya rumah sederhana?</strong></p>
+                            <p>• Rumah = tempat kembali, tempat utama</p>
+                            <p>• Bentuk atap segitiga + persegi = rumah universal</p>
+                            <p>• Mudah dikenali di semua budaya</p>
+                            <p><strong>Abstraksi:</strong> Tidak menggambar jendela, pintu, taman, atau detail arsitektur. Hanya bentuk dasar rumah</p>
+                        </div>
+                    `
+                }
+            };
+
+            const detail = iconDetails[iconType];
+            document.getElementById('modalIcon').textContent = detail.icon;
+            document.getElementById('modalTitle').textContent = detail.title;
+            document.getElementById('modalContent').innerHTML = detail.content;
+            document.getElementById('iconModal').classList.remove('hidden');
+        }
+
+        function closeIconModal() {
+            document.getElementById('iconModal').classList.add('hidden');
+        }
+
+        function showAnswer(iconType) {
+            const answers = {
+                download: 'Download/Unduh - Panah ke bawah menunjukkan mengambil file dari atas (internet) ke bawah (komputer kita)',
+                delete: 'Hapus/Delete - Tempat sampah melambangkan membuang sesuatu yang tidak dibutuhkan lagi',
+                save: 'Simpan/Save - Disket (meski sudah jarang dipakai) masih jadi simbol universal untuk menyimpan data',
+                share: 'Bagikan/Share - Panah keluar dari kotak menunjukkan mengirim sesuatu ke orang lain'
+            };
+
+            document.getElementById('answerText').textContent = answers[iconType];
+            document.getElementById('answerDisplay').classList.remove('hidden');
+        }
+
+        function openGalleryWalk() {
+            // Open external link in new tab
+            window.open('https://padlet.com/januar313/gallery-walk-jy1u3wx5u1tyuhab', '_blank', 'noopener,noreferrer');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9941f645220befdf',t:'MTc2MTM5NzkwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
